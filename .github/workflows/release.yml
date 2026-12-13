@@ -4,40 +4,26 @@ on:
   push:
     branches: [main]
 
-permissions:
-  contents: write
-  pull-requests: write
-
 jobs:
   release:
-    name: Release Please
-    runs-on: ubuntu-latest
-    outputs:
-      release_created: ${{ steps.release.outputs.release_created }}
-      tag_name: ${{ steps.release.outputs.tag_name }}
-    steps:
-      - uses: googleapis/release-please-action@v4
-        id: release
-        with:
-          release-type: node
-          token: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: bluefunda/.github/.github/workflows/release-please.yml@main
+    with:
+      release-type: node
+    secrets:
+      GH_PAT: ${{ secrets.GH_PAT }}
 
   publish:
-    name: Publish to VS Code Marketplace
     needs: release
     if: ${{ needs.release.outputs.release_created }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-
-      - run: npm ci
-
-      - run: npm run compile
-
-      - name: Publish extension
-        run: npx @vscode/vsce publish -p ${{ secrets.VSCE_PAT }}
+    permissions:
+      contents: read
+    uses: bluefunda/.github/.github/workflows/vscode-extension-publish.yml@main
+    with:
+      node-version: '20'
+      build-command: 'npm run compile'
+      ref: ${{ needs.release.outputs.tag_name }}
+    secrets:
+      VSCE_PAT: ${{ secrets.VSCE_PAT }}
