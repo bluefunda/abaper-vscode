@@ -20,7 +20,7 @@ jobs:
     if: ${{ needs.release.outputs.release_created }}
     permissions:
       contents: read
-    uses: bluefunda/.github/.github/workflows/vscode-extension-publish.yml@main
+    uses: bluefunda/.github/.github/workflows/vscode-extension-publish.yml@feat/vscode-extension-publish
     with:
       node-version: '20'
       build-command: 'npm run compile'

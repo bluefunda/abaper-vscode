@@ -8,7 +8,7 @@ on:
 
 jobs:
   ci:
-    uses: bluefunda/.github/.github/workflows/ts-ci.yml@main
+    uses: bluefunda/.github/.github/workflows/ts-ci.yml@feat/vscode-extension-publish
     with:
       node-version: '20'
       build-command: 'npm run compile'
