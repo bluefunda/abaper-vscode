@@ -7,19 +7,12 @@ on:
     branches: [main]
 
 jobs:
-  build:
-    name: Build & Lint
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-
-      - run: npm ci
-
-      - run: npm run compile
-
-      - run: npm run lint
+  ci:
+    uses: bluefunda/.github/.github/workflows/ts-ci.yml@main
+    with:
+      node-version: '20'
+      build-command: 'npm run compile'
+      lint-command: 'npm run lint'
+      # No typecheck or test scripts: `compile` is the type check.
+      typecheck-command: ''
+      test-command: ''
