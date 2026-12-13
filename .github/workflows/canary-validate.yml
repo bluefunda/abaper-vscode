@@ -1,0 +1,20 @@
+name: Canary validate (never runs publish)
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  publish:
+    if: false
+    permissions:
+      contents: read
+    uses: bluefunda/.github/.github/workflows/vscode-extension-publish.yml@feat/vscode-extension-publish
+    with:
+      node-version: '20'
+      build-command: 'npm run compile'
+      ref: 'v0.0.0-never'
+    secrets:
+      VSCE_PAT: ${{ secrets.VSCE_PAT }}
+  noop:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo parsed
